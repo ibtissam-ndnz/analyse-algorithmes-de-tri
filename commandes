@@ -1,0 +1,2 @@
+pour compiler depuis src: javac -d ../../build *.java
+pour executer depuis src: java -cp ../../build/ Demo
