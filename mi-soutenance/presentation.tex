@@ -1,0 +1,170 @@
+\documentclass{beamer}
+
+\usetheme{Madrid}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\title{Analyse comparative des algorithmes de tri}
+\author{Groupe: Ibtissame Zindine, Jean Akakpovi, Jody-Ange Agbohouto, Zakiath Morenike Toukourou}
+\institute{Université de Caen}
+\date{Le 4 Février 2026}
+
+\begin{document}
+
+% Page de titre
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% Problématique
+\begin{frame}{Problématique}
+\begin{itemize}
+  \item Il existe de nombreux algorithmes de tri avec des complexités théoriques différentes.
+  \item Cependant, leurs performances pratiques peuvent fortement dépendre :
+  \begin{itemize}
+    \item du niveau de désordre des données,
+    \item de la répartition des éléments mal ordonnés.
+  \end{itemize}
+  \item \textbf{Question :}
+  \begin{block}{}
+    Quelle est l’efficacité des algorithmes de tri (temps, comparaisons, accès mémoire) en fonction du désordre des données ?
+  \end{block}
+\end{itemize}
+\end{frame}
+
+% Objectifs du projet
+\begin{frame}{Objectifs du projet}
+\begin{itemize}
+  \item Concevoir un générateur de données non triées 
+  \item Implémenter différents algorithmes de tri
+  \item Visualiser l’exécution des algorithmes
+  \item Réaliser une analyse comparative expérimentale
+\end{itemize}
+\end{frame}
+
+% Algorithmes et méthodologie
+\begin{frame}{Algorithmes et méthodologie}
+\begin{itemize}
+  \item Algorithmes de tri à étudier :
+  \begin{itemize}
+    \item Tri par insertion
+    \item Tri par sélection
+    \item Tri fusion 
+    \item Tri à bulles 
+  \end{itemize}
+  \item Méthodologie :
+  \begin{itemize}
+    \item Génération de données avec différents niveaux de désordre
+    \item Exécution des algorithmes de tri sur ces données
+    \item Analyse de leurs performances
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% Générateur de données
+\begin{frame}{Générateur de données non triées}
+\begin{itemize}
+  \item Générateur paramétrable permettant de contrôler :
+  \begin{itemize}
+    \item la taille des données
+    \item la quantité de désordre (pourcentage d’éléments échangés)
+    \item la répartition du désordre (début, fin, milieu, aléatoire)
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% Expérimentations et analyses
+\begin{frame}{Expérimentations et analyses}
+\begin{itemize}
+  \item Mesures collectées :
+  \begin{itemize}
+    \item Temps d’exécution
+    \item Nombre de comparaisons
+    \item Nombre d’accès aux données
+  \end{itemize}
+  \item Comparaison des algorithmes :
+  \begin{itemize}
+    \item selon le niveau de désordre
+    \item selon la répartition du désordre
+  \end{itemize}
+  \item Mise en évidence et conclusion des points forts et limites de chaque algorithme
+\end{itemize}
+\end{frame}
+
+% Interface de visualisation
+\begin{frame}{Interface de visualisation}
+\begin{itemize}
+  \item Interface générique permettant d’observer l’exécution des algorithmes de tri
+  \item Représentation graphique des performances (temps d’exécution, comparaisons, etc.)
+\end{itemize}
+\end{frame}
+
+%Découpage des tâches
+\begin{frame}{Découpage des tâches}
+\begin{itemize}
+  \item Travail réalisé de manière collaborative par l’ensemble des membres du groupe
+  \item Tâches:
+  \begin{itemize}
+    \item Étude du sujet et choix des algorithmes de tri
+    \item Conception et implémentation du générateur de données
+    \item Implémentation des algorithmes de tri
+    \item Mise en place de l’interface de visualisation
+    \item Analyse des résultats expérimentaux
+    \item Rédaction du rapport et préparation de la présentation
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+% Planning prévisionnel
+\begin{frame}{Planning prévisionnel}
+\begin{itemize}
+  \item Séances 1 à 2 :
+  \begin{itemize}
+    \item Analyse du sujet
+    \item Étude des algorithmes de tri
+  \end{itemize}
+  \item Séances 3 à 4 :
+  \begin{itemize}
+    \item Conception du générateur de données
+    \item Début des implémentations
+  \end{itemize}
+  \item Séances 5 à 6 :
+  \begin{itemize}
+    \item Implémentation des algorithmes de tri
+    \item Tests et ajustements
+  \end{itemize}
+  \item Séances 7 à 8 :
+  \begin{itemize}
+    \item Expérimentations
+    \item Collecte des résultats
+  \end{itemize}
+  \item Séances 9 à 10 :
+  \begin{itemize}
+    \item Analyse comparative
+    \item Rédaction du rapport et préparation de la présentation
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+% État d'avancement
+\begin{frame}{État d’avancement du projet}
+\begin{itemize}
+  \item Analyse du sujet et choix des algorithmes : \textbf{terminé}
+  \item Conception du générateur de données : \textbf{en cours}
+  \item Implémentation des tris : \textbf{en cours}
+  \item Visualisation et analyse comparative : \textbf{à venir}
+\end{itemize}
+\end{frame}
+
+% Conclusion
+\begin{frame}{Conclusion}
+\begin{itemize}
+  \item Projet permettant de relier théorie et performances pratiques
+  \item Mise en évidence de l’influence du désordre sur l’efficacité des tris
+  \item Résultats utiles pour le choix d’un algorithme selon le contexte
+\end{itemize}
+\end{frame}
+
+\end{document}
