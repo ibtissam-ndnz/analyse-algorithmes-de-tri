@@ -1,6 +1,17 @@
 package generateur;
 import java.util.*;
 
+//<Todo>
+/*
+-Faire même chose que Integer pour adapter aux String
+-créer une classe abstraite ou mère au dessus de StrVector et IntVector
+-paramétrage de la classe Generator pour lui spécifier un type de vecteur
+-avoir en attribut l'objet Vecteur ? selon le type spécifié, créer le vecBase
+
+
++ on verra plus tard, mais besoin d'iterateur pour les algos de tris ???
+*/
+
 public class Generator {
     private int tailleVecteur;
     public Generator(int tailleVec){
@@ -9,6 +20,8 @@ public class Generator {
 
     //Génère un vecteur de T, int par exemple de taille prédéfinie au constructeur
     //Comment généraliser avec le <> ?
+
+    //changer vecBase par Intbase et Stringbase et sera appelé le bon après en fct° de l'arg type de Generator
     public IntVector genVecDeBase(){
         IntVector vecteur = new IntVector(this.tailleVecteur);
         return vecteur;
