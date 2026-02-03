@@ -1,14 +1,15 @@
 package algos;
 
-public class TriSelection extends AbstractSort {
+public class InsertionSort extends AbstractSort {
 
     @Override
     public String getName() {
-        return "Tri par sélection";
+        return "Tri par insertion";
     }
 
     @Override
     protected void doSort(int[] data) {
         // A faire : Méthode pour trier 
     }
+
 }

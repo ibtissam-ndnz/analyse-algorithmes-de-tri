@@ -7,10 +7,10 @@ public interface SortStrategy {
      *
      * @param donnees tableau d'entiers à sort
      */
-    void sort(int[] data);
+    public void sort(int[] data);
 
     /**
      * Donne le nom de la stratégie de tri 
      */
-    String getName();
+    public String getName();
 }

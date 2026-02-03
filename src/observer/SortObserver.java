@@ -2,20 +2,20 @@ package observer;
 
 public interface SortObserver {
 
-    void startSort(int[] initialState);
+    public void startSort(int[] initialState);
 
-    void endSort(int[] finalState,
+    public void endSort(int[] finalState,
                      long times,
                      int nbComparisons,
                      int nbAccesses,
                      int nbAssignments);
 
-    void comparison(int x1, int x2);
+    public void comparison(int x1, int x2);
 
-    void access(int x);
+    public void access(int x);
 
-    void assignment(int x, int newX);
+    public void assignment(int x, int newX);
 
-    void exchange(int x1, int x2);
+    public void exchange(int x1, int x2);
 
 }
