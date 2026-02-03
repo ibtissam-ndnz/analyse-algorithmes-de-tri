@@ -4,19 +4,32 @@
 \usepackage[french]{babel}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\usepackage{graphicx}
 
 \title{Analyse comparative des algorithmes de tri}
-\author{Groupe: Ibtissame Zindine, Jean Akakpovi, Jody-Ange Agbohouto, Zakiath Morenike Toukourou}
-\institute{Université de Caen}
-\date{Le 4 Février 2026}
+\author{Membres: Ibtissame Zindine, Jean Akakpovi, \\ 
+Jody Agbohouto, Zakiath Toukourou. \\[1em] 
+Chargé de TP: M Grégory Bonnet}
+\institute{Université de Caen Normandie}
+\date{\tiny Le 04 Février 2026}
+
 
 \begin{document}
+
+
 
 % Page de titre
 \begin{frame}
   \titlepage
 \end{frame}
 
+\begin{frame}
+  \frametitle{Plan}
+  \tableofcontents
+\end{frame}
+
+% SECTION 1: PROBLÉMATIQUE
+\section{Problématique}
 % Problématique
 \begin{frame}{Problématique}
 \begin{itemize}
@@ -26,6 +39,11 @@
     \item du niveau de désordre des données,
     \item de la répartition des éléments mal ordonnés.
   \end{itemize}
+  \item Exemple: le tri par paquet
+    \begin{itemize}
+      \item Très efficace avec données uniformément réparties
+      \item Peu efficace avec répartitions non-uniformes
+    \end{itemize}
   \item \textbf{Question :}
   \begin{block}{}
     Quelle est l’efficacité des algorithmes de tri (temps, comparaisons, accès mémoire) en fonction du désordre des données ?
@@ -33,32 +51,30 @@
 \end{itemize}
 \end{frame}
 
+\begin{frame}
+  \frametitle{Questions scientifiques}
+  \begin{itemize}
+    \item Quelle est l'efficacité réelle de chaque algorithme?
+    \item Comment varie la performance en fonction:
+    \begin{itemize}
+      \item De la quantité de désordre?
+      \item De la répartition des données?
+      \item De la taille des données?
+    \end{itemize}
+    \item Quels sont les meilleurs algorithmes pour chaque cas?
+  \end{itemize}
+\end{frame}
+
+% SECTION 2: OBJECTIFS ET MÉTHODOLOGIE
+\section{Objectifs et méthodologie}
+
 % Objectifs du projet
 \begin{frame}{Objectifs du projet}
 \begin{itemize}
-  \item Concevoir un générateur de données non triées 
+  \item Concevoir un générateur de données paramétrable 
   \item Implémenter différents algorithmes de tri
   \item Visualiser l’exécution des algorithmes
   \item Réaliser une analyse comparative expérimentale
-\end{itemize}
-\end{frame}
-
-% Algorithmes et méthodologie
-\begin{frame}{Algorithmes et méthodologie}
-\begin{itemize}
-  \item Algorithmes de tri à étudier :
-  \begin{itemize}
-    \item Tri par insertion
-    \item Tri par sélection
-    \item Tri fusion 
-    \item Tri à bulles 
-  \end{itemize}
-  \item Méthodologie :
-  \begin{itemize}
-    \item Génération de données avec différents niveaux de désordre
-    \item Exécution des algorithmes de tri sur ces données
-    \item Analyse de leurs performances
-  \end{itemize}
 \end{itemize}
 \end{frame}
 
@@ -74,6 +90,80 @@
 \end{itemize}
 \end{frame}
 
+% Algorithmes et méthodologie
+\begin{frame}{Algorithmes et méthodologie}
+\begin{itemize}
+  \item Algorithmes de tri à étudier dans un premier temps:
+  \begin{itemize}
+    \item Tri par insertion
+    \item Tri par sélection
+    \item Tri fusion 
+    \item Tri à bulles 
+  \end{itemize}
+  \item Méthodologie :
+  \begin{itemize}
+    \item Génération de données avec différents niveaux de désordre
+    \item Exécution des algorithmes de tri sur ces données
+    \item Analyse de leurs performances
+  \end{itemize}
+\end{itemize}
+\end{frame}
+
+
+
+% SECTION 3: ARCHITECTURE ET DESIGN PATTERNS
+\section{Architecture et design patterns}
+
+\begin{frame}
+  \frametitle{Design Patterns utilisés}
+  \begin{itemize}
+    \item \textbf{Strategy}:
+    \begin{itemize}
+      \item Chaque algorithme de tri est une stratégie
+      \item Interface commune
+    \end{itemize}
+    \item \textbf{Observer}:
+    \begin{itemize}
+      \item La vue s'abonne aux mises à jour du modèle
+      \item Permet la visualisation presque en temps réel
+    \end{itemize}
+
+  \item \textbf{Architecture générale MVC}:
+  \begin{itemize}
+    \item \textbf{Model}: Générateur de données, Algorithmes de tri
+    \item \textbf{View}: Interface de visualisation
+    \item \textbf{Controller}: Paramétrage des tests
+  \end{itemize}
+  Cette séparation permet:
+  \begin{itemize}
+    \item Une meilleure maintenabilité du code
+    \item La réutilisabilité des composants
+    \item Des tests indépendants sur chaque couche
+   \end{itemize}
+   \end{itemize}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Diagramme de classes}
+  \begin{center}
+    \includegraphics[width=0.8\textwidth]{diagramme_generateur.png}
+  \end{center}
+  \vspace{0.5cm}
+  {\small Représentation UML du package generateur}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Diagramme de classes}
+  \begin{center}
+    \includegraphics[width=0.8\textwidth]{diagramme_algos_de_tris.png}
+  \end{center}
+  \vspace{0.5cm}
+  {\small Représentation UML du package des algorithmes}
+\end{frame}
+
+
+
+
 % Expérimentations et analyses
 \begin{frame}{Expérimentations et analyses}
 \begin{itemize}
@@ -81,7 +171,7 @@
   \begin{itemize}
     \item Temps d’exécution
     \item Nombre de comparaisons
-    \item Nombre d’accès aux données
+    \item Nombre d’accès mémoire
   \end{itemize}
   \item Comparaison des algorithmes :
   \begin{itemize}
@@ -100,6 +190,9 @@
 \end{itemize}
 \end{frame}
 
+% SECTION 4: DÉCOMPOSITION EN TÂCHES
+\section{Décomposition en tâches}
+
 %Découpage des tâches
 \begin{frame}{Découpage des tâches}
 \begin{itemize}
@@ -115,6 +208,10 @@
   \end{itemize}
 \end{itemize}
 \end{frame}
+
+
+% SECTION 5: ÉTAT D'AVANCEMENT
+\section{État d'avancement et planning prévisionnel}
 
 % Planning prévisionnel
 \begin{frame}{Planning prévisionnel}
@@ -136,7 +233,7 @@
   \end{itemize}
   \item Séances 7 à 8 :
   \begin{itemize}
-    \item Expérimentations
+    \item Expérimentations et visualisation
     \item Collecte des résultats
   \end{itemize}
   \item Séances 9 à 10 :
@@ -144,7 +241,7 @@
     \item Analyse comparative
     \item Rédaction du rapport et préparation de la présentation
   \end{itemize}
-\end{itemize}
+ \end{itemize}
 \end{frame}
 
 

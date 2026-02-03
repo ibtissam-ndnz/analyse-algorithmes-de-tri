@@ -1,1 +1,6 @@
 \babel@toc {french}{}\relax 
+\beamer@sectionintoc {1}{Problématique}{3}{0}{1}
+\beamer@sectionintoc {2}{Objectifs et méthodologie}{5}{0}{2}
+\beamer@sectionintoc {3}{Architecture et design patterns}{8}{0}{3}
+\beamer@sectionintoc {4}{Décomposition en tâches}{13}{0}{4}
+\beamer@sectionintoc {5}{État d'avancement et planning prévisionnel}{14}{0}{5}
