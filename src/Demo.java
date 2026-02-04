@@ -16,6 +16,18 @@ public class Demo {
         AbstractSort sort2 = new BubbleSort();
         sort2.addObserver(new ConsoleObserver());
         sort2.sort(data.clone());
+
+        //Tri insertion
+        System.out.println("\n TRI INSERTION");
+        AbstractSort sort3 = new InsertionSort();
+        sort3.addObserver(new ConsoleObserver());
+        sort3.sort(data.clone());
+
+        //Tri selection
+        System.out.println("\n TRI SELECTION");
+        AbstractSort sort4 = new SelectionSort();
+        sort4.addObserver(new ConsoleObserver());
+        sort4.sort(data.clone());
         
     }
 }
