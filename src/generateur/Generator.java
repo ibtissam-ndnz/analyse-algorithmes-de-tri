@@ -21,43 +21,47 @@ public class Generator {
     //Génère un vecteur de T, int par exemple de taille prédéfinie au constructeur
     //Comment généraliser avec le <> ?
 
-    //changer vecBase par Intbase et Stringbase et sera appelé le bon après en fct° de l'arg type de Generator
-    public IntVector genVecDeBase(){
-        IntVector vecteur = new IntVector(this.tailleVecteur);
+    //changer vecBase par StrBase et Stringbase et sera appelé le bon après en fct° de l'arg type de Generator
+    public StrVector genVecDeBase(){
+        StrVector vecteur = new StrVector(this.tailleVecteur);
         return vecteur;
     }
 
     // Mélanger le vecteur avec les paramètres spécifique : taux de désordres (en pourcentage) et position de désordre (string début, milieu ou fin)
-    public IntVector melangerVecteur(double tauxDesordre, String positionDesordre){
+    public StrVector melangerVecteur(double tauxDesordre, String positionDesordre){
         int posDebutMel = 0;
         int posFinMel = 0;
         switch(positionDesordre){
             case "D" : 
                 posDebutMel = 0;
                 posFinMel = (int) Math.round(this.tailleVecteur*(1.0/3.0));
+                //pours'adapter au tiers du tableau... on aurait pu faire le *=1/3 dans melangeAux, ici c'est plus parlant
+                tauxDesordre *= (double) 1/3;
                 break;
             case "M" : 
                 posDebutMel = (int) Math.round(this.tailleVecteur*(1.0/3.0));
                 posFinMel = (int) Math.round(this.tailleVecteur*(2.0/3.0));
+                tauxDesordre *= (double) 1/3;
                 break;
             case "F" : 
                 posDebutMel = (int) Math.round(this.tailleVecteur*(2.0/3.0));
-                posFinMel = this.tailleVecteur-1;
+                posFinMel = this.tailleVecteur;
+                tauxDesordre *= (double) 1/3;
                 break;
             default :
                 posDebutMel = 0;
-                posFinMel = this.tailleVecteur -1;
+                posFinMel = this.tailleVecteur;
         }
         // appelle melangerAux() avec les indices deb et fin relatifs à la partie à mélanger du tb, et du tauxDésordre
-        IntVector resultat = melangerAux(tauxDesordre, posDebutMel, posFinMel);
+        StrVector resultat = melangerAux(tauxDesordre, posDebutMel, posFinMel);
         return resultat;
     }
 
-    public IntVector melangerAux(double tauxDesordre, int deb, int fin){
-        tauxDesordre /= 100;
+    public StrVector melangerAux(double tauxDesordre, int deb, int fin){
+        tauxDesordre /= (double) 100;
         double nbEchanges = ((this.tailleVecteur * tauxDesordre) /2);
         Random rand = new Random();
-        IntVector vecteur = genVecDeBase();
+        StrVector vecteur = genVecDeBase();
         for(int i=0; i<nbEchanges; i++){
             int i1 = rand.nextInt(deb, fin);
             int i2 = rand.nextInt(deb, fin);

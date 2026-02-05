@@ -2,13 +2,14 @@ package generateur;
 
 public class DemoTestGenerator {
     public static void main(String[] args){
-        int taille = 100;
+        int taille = 24;
         Generator gen = new Generator(taille);
-        IntVector vect = gen.melangerVecteur(100, "F");
+        StrVector vect = gen.melangerVecteur(50, "");
 
         for (int i=0; i<taille; i++) {
-            System.out.println(vect.getElement(i));
+            System.out.print(vect.getElement(i) + "  ");
         }
+        System.out.println("\nDeordered");
     }
 }
 //Génerer un generateur de taille 'taille'
