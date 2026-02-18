@@ -1,11 +1,17 @@
 package generateur;
 
-public interface Vector<T> {
-    public abstract void echanger(int i, int j);
-    public abstract T getElement(int position);
-    //public abstract Vector<T> vecteurDeBase(int taille);
+public interface Vector<T extends Comparable<T>> {
+    //Taille ?
+    int size();
+    public T getElement(int position);
+    void setElement(int i, T value);
+    public boolean comparerElements(int i, int j);
+    public void echangerElements(int i, int j);
+    // ???? Méthode pour afficher le vecteur, pour test ou vérif
+    //public Vector<T> vecteurDeBase(int taille); ??? Avoir le truc de base por la comparaison à la base triée
     //...
 }
+
 
 //Petite idée qui m'est venue : histoire de pas oublier je squate ici :)
 //Pour évaluer le taux de désordre, plutot considérer le nb d'élement à son bon emplacement en partant de la base du mm tb en versionn triée
