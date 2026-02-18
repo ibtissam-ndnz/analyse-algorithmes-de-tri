@@ -3,25 +3,25 @@ package algos;
 import observer.*;
 import java.util.*;
 
-public abstract class AbstractSort implements SortStrategy {
+public abstract class AbstractSort<T extends Comparable<T>> implements SortStrategy<T> {
 
     protected int nbComparisons = 0;
     protected int nbAccesses = 0;
     protected int nbAssignments = 0;
 
-    private final List<SortObserver> observers = new ArrayList<>();
+    private final List<SortObserver<T>> observers = new ArrayList<>();
 
-    public void addObserver(SortObserver observer) {
+    public void addObserver(SortObserver<T> observer) {
         observers.add(observer);
     }
 
-    public void retirerobserver(SortObserver observer) {
+    public void retirerobserver(SortObserver<T> observer) {
         observers.remove(observer);
     }
 
     @Override
-    //final parce que les enfants ne peuvent pas la modifier.
-    public final void sort(int[] data) {
+    //final parce que les enfants ne peuvent pas la modifier. --final nope accepeted comme signature chez la classe mère
+    public void sort(generateur.Vector<T> data) {
         reset();
         notifyBeginning(data);
 
@@ -31,9 +31,10 @@ public abstract class AbstractSort implements SortStrategy {
 
         notifyEnd(data, end - start);
     }
+    
 
     //Méthode abstraite
-    protected abstract void doSort(int[] data);
+    protected abstract void doSort(generateur.Vector<T> vector);
 
     //Getters
     public int getNbComparisons() { 
@@ -51,50 +52,50 @@ public abstract class AbstractSort implements SortStrategy {
     /**
      * Comparer deux cases du tableau et notifie les observers
      */
-    protected int toCompare(int[] data, int i, int j) {
+    protected int toCompare(generateur.Vector<T> data, int i, int j) {
         nbAccesses += 2;
         nbComparisons++;
         notifyComparison(i, j);
         notifyAccess(i);
         notifyAccess(j);
-        return Integer.compare(data[i], data[j]);
+        return data.comparerElements(i, j);
     }
 
     /**
      * Comparer une case du tableau à une valeur et notifie les observers
      */
-    protected int compareValue(int[] data, int x, int valeur) {
+    protected int compareValue(generateur.Vector<T> data, int x, T valeur) {
         nbComparisons++;
         nbAccesses++;
         notifyAccess(x);
         notifyComparison(x, -1);
-        return Integer.compare(data[x], valeur);
+        return data.comparerValeur(x, valeur);
     }
 
     /**
      * Lire une case et notifie les observers
      */
-    protected int read(int[] data, int i) {
+    protected T read(generateur.Vector<T> data, int i) {
         nbAccesses++;
         notifyAccess(i);
-        return data[i];
+        return data.getElement(i);
     }
 
     /**
      * Écrire dans une case et notifie les observers
      */
-    protected void write(int[] data, int i, int valeur) {
+    protected void write(generateur.Vector<T> data, int i, T valeur) {
         nbAssignments++;
         nbAccesses++;
-        data[i] = valeur;
+        data.setElement(i, valeur);
         notifyAssignment(i, valeur);
     }
 
     /**
      * Échanger deux cases et notifie les observers
      */
-    protected void toExchange(int[] data, int i, int j) {
-        int tmp = read(data, i);
+    protected void toExchange(generateur.Vector<T> data, int i, int j) {
+        T tmp = read(data, i);
         write(data, i, read(data, j));
         write(data, j, tmp);
         notifyExchange(i, j);
@@ -108,39 +109,39 @@ public abstract class AbstractSort implements SortStrategy {
         nbAssignments = 0;
     }
 
-    private void notifyBeginning(int[] data) {
-        for (SortObserver o : observers) {
-            o.startSort(data.clone()); // clone pour ne pas modifier le tableau d'origine
+    private void notifyBeginning(generateur.Vector<T> data) {
+        for (SortObserver<T> o : observers) {
+            o.startSort(data.clone()); // clone pour ne pas modifier le tableau d'origine (les bails de référence)
         }
     }
 
-    private void notifyEnd(int[] data, long times) {
-        for (SortObserver o : observers) {
+    private void notifyEnd(generateur.Vector<T> data, long times) {
+        for (SortObserver<T> o : observers) {
             o.endSort(data.clone(), times,
                          nbComparisons, nbAccesses, nbAssignments);
         }
     }
 
     private void notifyComparison(int i, int j) {
-        for (SortObserver o : observers) {
+        for (SortObserver<T> o : observers) {
             o.comparison(i, j);
         }
     }
 
     private void notifyAccess(int i) {
-        for (SortObserver o : observers) {
+        for (SortObserver<T> o : observers) {
             o.access(i);
         }
     }
 
-    private void notifyAssignment(int i, int valeur) {
-        for (SortObserver o : observers) {
+    private void notifyAssignment(int i, T valeur) {
+        for (SortObserver<T> o : observers) {
             o.assignment(i, valeur);
         }
     }
 
     private void notifyExchange(int i, int j) {
-        for (SortObserver o : observers) {
+        for (SortObserver<T> o : observers) {
             o.exchange(i, j);
         }
     }

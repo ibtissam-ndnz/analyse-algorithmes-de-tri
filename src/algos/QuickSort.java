@@ -4,7 +4,7 @@ package algos;
  * @author AGBOHOUTO Jody-Ange                                                              
  */
 
-public class QuickSort extends AbstractSort {
+public class QuickSort<T extends Comparable<T>> extends AbstractSort<T> {
 
     @Override
     public String getName() {
@@ -12,11 +12,11 @@ public class QuickSort extends AbstractSort {
     }
 
     @Override
-    protected void doSort(int[] data) {
-        quickSort(data, 0, data.length - 1);
+    protected void doSort(generateur.Vector<T> data) {
+        quickSort(data, 0, data.size() - 1);
     }
 
-    private void quickSort(int[] data, int start, int end) {
+    private void quickSort(generateur.Vector<T> data, int start, int end) {
         if (start < end) {
             int pivotPosition = xender(data, start, end);
 
@@ -25,9 +25,9 @@ public class QuickSort extends AbstractSort {
         }
     }
 
-    private int xender(int[] data, int start, int end) {
+    private int xender(generateur.Vector<T> data, int start, int end) {
         // Dernier élément comme pivot
-        int pivot = read(data, end);
+        T pivot = read(data, end);
         int i = start - 1;
 
         for (int j = start; j < end; j++) {

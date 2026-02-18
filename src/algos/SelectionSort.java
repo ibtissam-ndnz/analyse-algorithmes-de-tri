@@ -1,6 +1,6 @@
 package algos;
 
-public class SelectionSort extends AbstractSort {
+public class SelectionSort<T extends Comparable<T>> extends AbstractSort<T> {
 
     @Override
     public String getName() {
@@ -8,8 +8,8 @@ public class SelectionSort extends AbstractSort {
     }
 
     @Override
-    protected void doSort(int[] data) {
-        int n = data.length;
+    protected void doSort(generateur.Vector<T> data) {
+        int n = data.size();
 
         for (int i = 0; i < n - 1; i++) {
             int minIndex = i;

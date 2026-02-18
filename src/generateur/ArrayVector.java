@@ -1,12 +1,21 @@
 package generateur;
 import java.util.*;
 
-public class ArrayVector<T extends Comparable<T>> implements Vector<T> {
+public class ArrayVector<T extends Comparable<T>> implements Vector<T>, Cloneable { //Cloneable car besoin pour pouvoir cloner (m"thode clone pour que des modifs ne soient pas sur les références d'origine)
 
     private ArrayList<T> data;
 
     public ArrayVector(ArrayList<T> data) {
         this.data = data;
+    }
+
+    @Override
+    public String afficherVecteur() {
+        String resultat = "";
+        for (T element : data) {
+            resultat += element.toString() + " ";
+        }
+        return resultat;
     }
 
     @Override
@@ -32,9 +41,54 @@ public class ArrayVector<T extends Comparable<T>> implements Vector<T> {
     }
 
     @Override
-    public boolean comparerElements(int i, int j) {
-        // !!!!!!!!! à gérer : lees comparaisons
-        //return getElement(i).compareTo(getElement(j));
-        return true;
+    public int comparerElements(int i, int j) {
+        return getElement(i).compareTo(getElement(j));
     }
+
+    @Override
+    public int comparerValeur(int pos, T val) {
+        return getElement(pos).compareTo(val);
+    }
+
+
+    @SuppressWarnings("unchecked")  // Supprimer l'avertissement "Unchecked cast" ? besoin ou pzas ?
+    @Override
+    public Vector<T> clone() {
+        try {
+            // Clonage superficiel de l'objet ArrayVector
+            ArrayVector<T> clonedVector = (ArrayVector<T>) super.clone();
+            
+            // Clonage profond des éléments dans 'data' : crée une nouvelle liste
+            clonedVector.data = new ArrayList<>(data.size());
+            
+            // Clonage des éléments un par un
+            for (T element : data) {
+                // Si T est Cloneable, tu peux l'appeler ici pour un clonage profond
+                clonedVector.data.add(cloneElement(element)); 
+            }
+            
+            return clonedVector;
+        } catch (CloneNotSupportedException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+    // Méthode utilitaire pour cloner un élément de type T
+    @SuppressWarnings("unchecked")
+    private T cloneElement(T element) {
+        // Si l'élément est Cloneable, on le clone
+        if (element instanceof Cloneable) {
+            try {
+                // On peut essayer d'invoquer la méthode "clone" sur l'élément
+                return (T) element.getClass().getMethod("clone").invoke(element);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+        return element; // Retourne l'élément tel quel si il n'est pas Cloneable
+    }
+
+
+
+
 }

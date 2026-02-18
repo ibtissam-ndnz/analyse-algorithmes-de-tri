@@ -1,6 +1,7 @@
-package generateur;
+package testsDemos;
+import generateur.*;
 
-public class DemoTestGenerator {
+public class DemoGeneratorInteger {
     public static void main(String[] args){
 
         // -------Voici la manière d'utiliser et générer §§§ REGARGEZ ::::::::
@@ -23,5 +24,4 @@ public class DemoTestGenerator {
         System.out.println("\nDeordered");
     }
 }
-//Génerer un generateur de taille 'taille'
 //Bon, j'avoue les commentaires c'est un peu lourd ! Déso :)

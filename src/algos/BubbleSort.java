@@ -1,6 +1,6 @@
 package algos;
 
-public class BubbleSort extends AbstractSort {
+public class BubbleSort<T extends Comparable<T>> extends AbstractSort<T> {
 
     @Override
     public String getName() {
@@ -8,8 +8,8 @@ public class BubbleSort extends AbstractSort {
     }
 
     @Override
-    protected void doSort(int[] data) {
-        int n = data.length;
+    protected void doSort(generateur.Vector<T> data) {
+        int n = data.size();
         boolean change;
 
         for (int i = 0; i < n - 1; i++) {

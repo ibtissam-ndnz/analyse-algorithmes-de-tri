@@ -1,6 +1,6 @@
 package algos;
 
-public class InsertionSort extends AbstractSort {
+public class InsertionSort<T extends Comparable<T>> extends AbstractSort<T> {
 
     @Override
     public String getName() {
@@ -8,11 +8,11 @@ public class InsertionSort extends AbstractSort {
     }
 
     @Override
-    protected void doSort(int[] data) {
-        int n = data.length;
+    protected void doSort(generateur.Vector<T> data) {
+        int n = data.size();
 
         for (int i = 1; i < n; i++) {
-            int key = read(data, i);   // valeur à insérer
+            T key = read(data, i);   // valeur à insérer
             int j = i - 1;
 
             // Décalage des éléments plus grands que key

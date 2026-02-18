@@ -1,25 +1,23 @@
 package observer;
 
-import java.util.*;
-
-public class ConsoleObserver implements SortObserver {
+public class ConsoleObserver<T extends Comparable<T>> implements SortObserver<T> {
 
     private int allComparisons = 0;
     private int allAccesses = 0;
     private int allAssignments = 0;
 
     @Override
-    public void startSort(int[] initialState) {
+    public void startSort(generateur.Vector<T> initialState) {
         System.out.println("   DÉBUT DU TRI");
-        System.out.println("   Etat initial : " + Arrays.toString(initialState));
-        System.out.println("   Nombre d'éléments : " + initialState.length + "\n");
+        System.out.println("   Etat initial : " + initialState.afficherVecteur());
+        System.out.println("   Nombre d'éléments : " + initialState.size() + "\n");
     }
 
     @Override
-    public void endSort(int[] finalState, long times, 
+    public void endSort(generateur.Vector<T> finalState, long times, 
                            int comparisons, int access, int assignment) {
         System.out.println("   \nTRI TERMINÉ !");
-        System.out.println("   Etat final : " + Arrays.toString(finalState));
+        System.out.println("   Etat final : " + finalState.afficherVecteur());
         System.out.println("   Temps : " + (times / 1000000.0) + " ms");
         System.out.println("   \nANALYSES");
         System.out.println("   Comparaisons : " + comparisons);
@@ -47,7 +45,7 @@ public class ConsoleObserver implements SortObserver {
     }
 
     @Override
-    public void assignment(int x, int newX) {
+    public void assignment(int x, T newX) {
         allAssignments++;
     }
 
