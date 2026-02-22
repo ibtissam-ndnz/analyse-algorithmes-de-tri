@@ -5,6 +5,7 @@ import java.util.*;
 
 public abstract class AbstractSort<T extends Comparable<T>> implements SortStrategy<T> {
 
+    protected List<List<T>> states = new ArrayList<>();
     protected int nbComparisons = 0;
     protected int nbAccesses = 0;
     protected int nbAssignments = 0;
@@ -55,6 +56,10 @@ public abstract class AbstractSort<T extends Comparable<T>> implements SortStrat
     protected int toCompare(generateur.Vector<T> data, int i, int j) {
         nbAccesses += 2;
         nbComparisons++;
+
+        int result = data.comparerElements(i, j);//state
+        saveState(data);//state
+        
         notifyComparison(i, j);
         notifyAccess(i);
         notifyAccess(j);
@@ -99,14 +104,21 @@ public abstract class AbstractSort<T extends Comparable<T>> implements SortStrat
         write(data, i, read(data, j));
         write(data, j, tmp);
         notifyExchange(i, j);
+        //Sauvegarder l'état pour JSON
+        for (SortObserver<T> o : observers) {
+            if (o instanceof JsonStateObserver) {
+                ((JsonStateObserver<T>) o).saveState(data);
+            }
+        }
     }
 
-    //Methodes internes à la classe)
+    //Methodes internes à la classe
 
     private void reset() {
         nbComparisons = 0;
         nbAccesses = 0;
         nbAssignments = 0;
+        states = new ArrayList<>();
     }
 
     private void notifyBeginning(generateur.Vector<T> data) {
@@ -146,8 +158,18 @@ public abstract class AbstractSort<T extends Comparable<T>> implements SortStrat
         }
     }
 
+    protected void saveState(generateur.Vector<T> data) {
+    List<T> snapshot = new ArrayList<>();
+    for (int i = 0; i < data.size(); i++) {
+        snapshot.add(data.getElement(i));
+    }
+    states.add(snapshot);
+}
     @Override
     public String getName() {
         return this.getClass().getSimpleName();
+    }
+    public List<List<T>> getStates() {
+        return states;
     }
 }
