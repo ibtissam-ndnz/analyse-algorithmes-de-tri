@@ -1,6 +1,7 @@
 package generateur;
 import java.util.*;
 
+//Finalement la classe ci joue seulement un role de désordonneur
 public class Generator <T extends Comparable<T>> {
     private Vector<T> vector;
     private Random random = new Random();

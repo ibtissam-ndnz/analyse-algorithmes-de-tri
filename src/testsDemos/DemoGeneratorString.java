@@ -8,18 +8,13 @@ public class DemoGeneratorString {
         Vector<String> vStr = VectorFactory.createStringVector(taille);
         Generator<String> genStr = new Generator<>(vStr);
 
-        System.out.println("Avant tri String:");
-        System.out.println("\nOrdered");
-        for (int i=0; i<taille; i++) {
-            System.out.print(vStr.getElement(i) + "  ");
-        }
-        System.out.println();
+        System.out.println("Génération de String:");
+        System.out.println("Ordered : Avant mélange");
+        System.out.println(vStr.afficherVecteur());
 
         genStr.melangerVecteur(50, "F");
 
-        for (int i=0; i<taille; i++) {
-            System.out.print(vStr.getElement(i) + "  ");
-        }
-        System.out.println("\nDeordered");
+        System.out.println(vStr.afficherVecteur());
+        System.out.println("Deordered : Après mélange");
     }
 }

@@ -9,6 +9,8 @@ public class DemoInteger {
         int taille = 20; // taille de vecteur à générer
         Vector<Integer> data = VectorFactory.createIntegerVector(taille);
         Generator<Integer> genInt = new Generator<>(data);
+        System.out.println("Vecteur d'origine :\n" + data.afficherVecteur() + "\n");
+
 
         //Mélange
         genInt.melangerVecteur(50, "F");

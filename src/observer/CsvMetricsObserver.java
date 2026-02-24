@@ -26,7 +26,10 @@ public class CsvMetricsObserver<T extends Comparable<T>> implements SortObserver
                         int nbComparisons,
                         int nbAccesses,
                         int nbAssignments) {
-
+        //True pour que ça ne supprime pas ce qu'il y avait dans le fichier csv...
+        //Réfléchir à vider le .csv à chaque nouvelle exécution de la démo ou à chaque nouvelle analyse
+        //Peut être jouer sur le nom de l'algo de tri pour que si c'est le premier alors ça vide le csv
+        //On y est presque guys ;)
         try (FileWriter fw = new FileWriter(filePath, true)) {
             fw.write(algorithm + "," +
                      dataSize + "," +
