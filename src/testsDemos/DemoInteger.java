@@ -13,7 +13,7 @@ public class DemoInteger {
 
 
         //Mélange
-        genInt.melangerVecteur(50, "F");
+        genInt.melangerVecteur(0, 80, 20);
 
         // Observers
         CsvMetricsObserver<Integer> csvObserverQuick = new CsvMetricsObserver<>("output/results.csv", "QuickSort");

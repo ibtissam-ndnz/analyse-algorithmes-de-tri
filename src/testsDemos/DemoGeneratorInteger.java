@@ -13,7 +13,7 @@ public class DemoGeneratorInteger {
         System.out.println("Ordered : Avant mélange");       
         System.out.println(vInt.afficherVecteur());
 
-        genInt.melangerVecteur(50, "F");
+        genInt.melangerVecteur(50, 80, 50);
         
         System.out.println(vInt.afficherVecteur());
         System.out.println("Deordered : Après mélange");

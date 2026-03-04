@@ -12,7 +12,7 @@ public class DemoGeneratorString {
         System.out.println("Ordered : Avant mélange");
         System.out.println(vStr.afficherVecteur());
 
-        genStr.melangerVecteur(50, "F");
+        genStr.melangerVecteur(50, 80, 50);
 
         System.out.println(vStr.afficherVecteur());
         System.out.println("Deordered : Après mélange");

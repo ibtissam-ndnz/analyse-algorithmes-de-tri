@@ -11,30 +11,18 @@ public class Generator <T extends Comparable<T>> {
     }
 
     // Mélanger le vecteur avec les paramètres spécifique : taux de désordres (en pourcentage) et position de désordre (string début, milieu ou fin)
-    public void melangerVecteur(double tauxDesordre, String positionDesordre){
+    public void melangerVecteur(double tauxDesordre, double pivot, double spread){
         int n = this.vector.size();
         int nbEchanges = (int)(n * tauxDesordre / 100.0);
 
-        int deb = 0;
-        int fin = n;
+        int posPivot = (int) (pivot * n /100.0);
+        int posSpread = (int) (spread * n /100.0);
 
-        switch (positionDesordre) {
-            case "D":
-                fin = n / 3;
-                break;
+        int deb = (int) (posPivot - posSpread);
+        int fin = (int) (posPivot + posSpread);
 
-            case "M":
-                deb = n / 3;
-                fin = 2 * n / 3;
-                break;
-
-            case "F":
-                deb = 2 * n / 3;
-                break;
-
-            default:
-                break;
-        }
+        deb = deb < 0 ? 0 : deb;
+        fin = fin > n ? n : fin;
 
         for (int i = 0; i < nbEchanges; i++) {
             int i1 = random.nextInt(fin - deb) + deb;

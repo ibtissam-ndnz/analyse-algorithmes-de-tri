@@ -12,7 +12,7 @@ public class DemoString {
         System.out.println("Vecteur d'origine :\n" + data.afficherVecteur() + "\n");
 
         //Mélange
-        genStr.melangerVecteur(50, "M");
+        genStr.melangerVecteur(50, 50, 30);
 
         // Observers
         CsvMetricsObserver<String> csvObserverQuick = new CsvMetricsObserver<>("output/results.csv", "QuickSort");
