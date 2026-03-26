@@ -6,14 +6,23 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Observer enregistrant les événements du tri dans un fichier JSON.
+ * @param <T> le type des éléments, doit être comparable
+ */
 public class JsonStateObserver<T extends Comparable<T>> implements SortObserver<T> {
 
     private final String filePath;
     private final String algoName;
-    //private final List<List<T>> steps = new ArrayList<>();
     private FileWriter fw; // On remplace la liste par le Writer
     private boolean firstEvent = true;
 
+    /**
+     * Construit un observer JSON et initialise le fichier de sortie.
+     * @param filePath chemin du fichier JSON
+     * @param algoName nom de l'algorithme
+     * @throws IOException si le fichier ne peut pas être créé
+     */
     public JsonStateObserver(String filePath, String algoName) throws IOException{
         this.filePath = filePath;
         this.algoName = algoName;
@@ -27,7 +36,6 @@ public class JsonStateObserver<T extends Comparable<T>> implements SortObserver<
 
     @Override
     public void startSort(Vector<T> initialState) {
-        //steps.add(copyVector(initialState));
         try {
         this.fw.write("  \"initialState\": [");
         
@@ -54,26 +62,6 @@ public class JsonStateObserver<T extends Comparable<T>> implements SortObserver<
                         int nbAccesses,
                         int nbAssignments) {
 
-        // steps.add(copyVector(finalState));
-
-        // try (FileWriter fw = new FileWriter(filePath)) {
-
-        //     fw.write("{\n");
-        //     fw.write("\"algorithm\": \"" + algoName + "\",\n");
-        //     fw.write("\"steps\": [\n");
-
-        //     for (int i = 0; i < steps.size(); i++) {
-        //         fw.write(steps.get(i).toString());
-        //         if (i < steps.size() - 1) fw.write(",");
-        //         fw.write("\n");
-        //     }
-
-        //     fw.write("]\n");
-        //     fw.write("}\n");
-
-        // } catch (IOException e) {
-        //     e.printStackTrace();
-        // }
 
         try {
             // On ferme les crochets à la fin
@@ -94,6 +82,12 @@ public class JsonStateObserver<T extends Comparable<T>> implements SortObserver<
         writeJsonEvent("swap", x1, x2);
     }
 
+    /**
+     * Écrit un événement JSON dans le fichier.
+     * @param type type de l'événement ("comp" ou "swap")
+     * @param i    indice du premier élément
+     * @param j    indice du second élément
+     */
     public void writeJsonEvent(String type, int i, int j) {
         try {
             // Si c'est pas le premier, on met une virgule avant
@@ -108,6 +102,11 @@ public class JsonStateObserver<T extends Comparable<T>> implements SortObserver<
         } catch (IOException e) {}
     }
 
+    /**
+     * Copie les éléments du vecteur dans une liste.
+     * @param vec le vecteur à copier
+     * @return une liste contenant les éléments du vecteur
+     */
     private List<T> copyVector(Vector<T> vec) {
         List<T> copy = new ArrayList<>();
         for (int i = 0; i < vec.size(); i++) {
@@ -115,9 +114,11 @@ public class JsonStateObserver<T extends Comparable<T>> implements SortObserver<
         }
         return copy;
     }
-    /** public void saveState(generateur.Vector<T> data) {
-    //     steps.add(copyVector(data));
-    // }**/
+   
+    /**
+     * Sauvegarde l'état actuel du vecteur dans le fichier JSON.
+     * @param data le vecteur dont l'état est à sauvegarder
+     */
     public void saveState(Vector<T> data) {
         try {
             if (!firstEvent) fw.write(",\n");

@@ -6,6 +6,12 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 
+/**
+ * Observer enregistrant les métriques du tri dans un fichier CSV.
+ * Crée le fichier avec un en-tête si celui-ci n'existe pas encore.
+ *
+ * @param <T> le type des éléments, doit être comparable
+ */
 public class CsvMetricsObserver<T extends Comparable<T>> implements SortObserver<T> {
 
     private final String filePath;
@@ -14,6 +20,16 @@ public class CsvMetricsObserver<T extends Comparable<T>> implements SortObserver
     private double pivot;
     private double spread;
     private final int taille;
+
+    /**
+     * Construit un observer CSV avec les paramètres du tri.
+     * @param filePath     chemin du fichier CSV
+     * @param algorithm    nom de l'algorithme
+     * @param taille       taille du vecteur
+     * @param tauxDesordre taux de désordre appliqué
+     * @param pivot        position centrale de la zone de désordre
+     * @param spread       étendue de la zone de désordre
+     */
     public CsvMetricsObserver(String filePath, String algorithm,int taille,
                                double tauxDesordre, double pivot, double spread) {
         this.filePath = filePath;

@@ -1,5 +1,11 @@
 package observer;
 
+/**
+ * Observer affichant les événements du tri dans la console.
+ * Affiche l'état initial, les 10 premières comparaisons, les échanges et les métriques finales.
+ *
+ * @param <T> le type des éléments, doit être comparable
+ */
 public class ConsoleObserver<T extends Comparable<T>> implements SortObserver<T> {
 
     private int allComparisons = 0;

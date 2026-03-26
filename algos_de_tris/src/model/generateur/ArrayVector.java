@@ -1,10 +1,20 @@
 package generateur;
 import java.util.*;
 
+/**
+ * Implémentation de {@link Vector} basée sur un {@link ArrayList}.
+ * Supporte le clonage profond du vecteur.
+ *
+ * @param <T> le type des éléments, doit être comparable
+ */
 public class ArrayVector<T extends Comparable<T>> implements Vector<T>, Cloneable { //Cloneable car besoin pour pouvoir cloner (m"thode clone pour que des modifs ne soient pas sur les références d'origine)
 
     private ArrayList<T> data;
 
+    /**
+     * Construit un vecteur à partir d'une liste existante.
+     * @param data la liste de données
+     */
     public ArrayVector(ArrayList<T> data) {
         this.data = data;
     }
@@ -52,6 +62,11 @@ public class ArrayVector<T extends Comparable<T>> implements Vector<T>, Cloneabl
 
 
     @SuppressWarnings("unchecked")  // Supprimer l'avertissement "Unchecked cast" ? besoin ou pzas ?
+    
+    /**
+     * Retourne une copie profonde du vecteur.
+     * @return le clone du vecteur
+     */
     @Override
     public Vector<T> clone() {
         try {
@@ -73,8 +88,15 @@ public class ArrayVector<T extends Comparable<T>> implements Vector<T>, Cloneabl
             return null;
         }
     }
+
     // Méthode utilitaire pour cloner un élément de type T
     @SuppressWarnings("unchecked")
+    /**
+     * Clone un élément de type T si celui-ci implémente {@link Cloneable}.
+     * Retourne l'élément tel quel sinon.
+     * @param element l'élément à cloner
+     * @return le clone de l'élément ou l'élément original
+     */
     private T cloneElement(T element) {
         // Si l'élément est Cloneable, on le clone
         if (element instanceof Cloneable) {

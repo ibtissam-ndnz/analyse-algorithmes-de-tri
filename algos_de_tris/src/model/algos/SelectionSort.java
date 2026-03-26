@@ -1,12 +1,25 @@
 package algos;
 
+/**
+ * Implémentation du tri par sélection.
+ * Recherche le minimum dans la partie non triée et le place à sa position correcte.
+ *
+ * @param <T> le type des éléments à trier, doit être comparable
+ */
 public class SelectionSort<T extends Comparable<T>> extends AbstractSort<T> {
 
+    /**
+     * Nom du tri.
+     */
     @Override
     public String getName() {
         return "Tri par sélection";
     }
 
+    /**
+     * Trie le vecteur par la méthode du tri par sélection.
+     * @param data le vecteur à trier
+     */
     @Override
     protected void doSort(generateur.Vector<T> data) {
         int n = data.size();

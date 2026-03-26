@@ -11,7 +11,7 @@
         <javac destdir="${build}" includeantruntime="false">
             <src path="${src}/model"/>
             <src path="${src}/vue"/>
-            <src path="${src}/controler"/>
+            <!--<src path="${src}/controler"/> -->
         </javac>
     </target>
 
@@ -42,15 +42,19 @@
     <!-- ===== CREER LE JAR ===== -->
     <target name="jar" depends="compile">
         <mkdir dir="${dist}"/>
-        <jar destfile="${dist}/algos_tris.jar"
-             basedir="${build}"
-             manifest="Manifest.txt"/>
+        <jar destfile="${dist}/algos_tris.jar" basedir="${build}">
+            <manifest>
+                <attribute name="Main-Class" value="vue.MainGUI"/>
+            </manifest>
+        </jar>
     </target>
 
     <!-- ===== JAVADOC ===== -->
     <target name="doc">
         <mkdir dir="${doc}"/>
-        <javadoc sourcepath="${src}/model" destdir="${doc}" subpackages="algos:generateur:observer"/>
+        <javadoc destdir="${doc}" >
+            <fileset dir="${src}/model" includes="**/*.java"/>
+        </javadoc>
     </target>
 
     <!-- ===== NETTOYER ===== -->

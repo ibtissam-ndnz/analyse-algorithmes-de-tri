@@ -1,8 +1,17 @@
 package generateur;
 import java.util.*;
 
-
+/**
+ * Fabrique de vecteurs triés prêts à être désordonnés.
+ * Fournit des méthodes statiques pour créer des vecteurs d'entiers ou de chaînes.
+ */
 public class VectorFactory {
+
+    /**
+     * Crée un vecteur d'entiers triés de 0 à size-1.
+     * @param size la taille du vecteur
+     * @return le vecteur d'entiers
+     */
     public static Vector<Integer> createIntegerVector(int size) {
         ArrayList<Integer> data = new ArrayList<>(size);
         for (int i = 0; i < size; i++) {
@@ -11,6 +20,11 @@ public class VectorFactory {
         return new ArrayVector<>(data);
     }
 
+    /**
+     * Crée un vecteur de chaînes aléatoires de 4 caractères, triées alphabétiquement.
+     * @param size la taille du vecteur
+     * @return le vecteur de chaînes
+     */
     public static Vector<String> createStringVector(int size) {
         //Taille d'un String du vecteur
         final int TAILLE_MOTS = 4;

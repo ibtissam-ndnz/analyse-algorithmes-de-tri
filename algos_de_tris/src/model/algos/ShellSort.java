@@ -1,12 +1,26 @@
 package algos;
 
+/**
+ * Implémentation du tri de Shell.
+ * Généralisation du tri par insertion utilisant la séquence de Knuth
+ * pour réduire progressivement l'intervalle entre les éléments comparés.
+ *
+ * @param <T> le type des éléments à trier, doit être comparable
+ */
 public class ShellSort<T extends Comparable<T>> extends AbstractSort<T> {
 
+    /**
+     * Nom du tri.
+     */
     @Override
     public String getName() {
         return "Tri de Shell";
     }
 
+    /**
+     * Trie le vecteur par la méthode du tri de Shell.
+     * @param data le vecteur à trier
+     */
     @Override
     protected void doSort(generateur.Vector<T> data) {
         int n = data.size();
