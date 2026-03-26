@@ -6,11 +6,16 @@ from collections import defaultdict
 # ------------------------------
 # Configuration
 # ------------------------------
-BASE_DIR  = os.path.dirname(os.path.abspath(__file__))  # dossier du script
-ROOT_DIR  = os.path.abspath(os.path.join(BASE_DIR, "../../.."))  # remonte à algos_de_tris/
+BASE_DIR  = os.path.dirname(os.path.abspath(__file__))
+ROOT_DIR  = os.path.abspath(os.path.join(BASE_DIR, "../../.."))
 
 CSV_PATH  = os.path.join(ROOT_DIR, "output/results.csv")
-GRAPH_DIR = os.path.join(ROOT_DIR, "output/graphs")
+
+i = 1
+while os.path.exists(os.path.join(ROOT_DIR, f"output/graphs/{i}")):
+    i += 1
+
+GRAPH_DIR = os.path.join(ROOT_DIR, f"output/graphs/{i}")
 os.makedirs(GRAPH_DIR, exist_ok=True)
 
 COLORS = {
