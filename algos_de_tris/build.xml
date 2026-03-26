@@ -1,0 +1,48 @@
+<project name="AlgosTris" default="run" basedir=".">
+
+    <!-- Dossiers -->
+    <property name="src"   value="src"/>
+    <property name="dist"  value="dist"/>
+    <property name="doc"   value="doc"/>
+
+    <!-- Compilation -->
+    <target name="compile">
+        <mkdir dir="${dist}"/>
+        <javac srcdir="${src}" destdir="${dist}" includeantruntime="false"/>
+    </target>
+
+    <!-- Création du JAR -->
+    <target name="jar" depends="compile">
+        <jar destfile="${dist}/algos_tris.jar"
+             basedir="${dist}"
+             manifest="manifest.txt"/>
+    </target>
+
+    <!-- Lancer DemoInteger -->
+    <target name="run-int" depends="jar">
+        <java classname="testsDemos.DemoInteger" classpath="${dist}" fork="true"/>
+    </target>
+
+    <!-- Lancer DemoString -->
+    <target name="run-str" depends="jar">
+        <java classname="testsDemos.DemoString" classpath="${dist}" fork="true"/>
+    </target>
+
+    <!-- Générer la Javadoc -->
+    <target name="doc">
+        <mkdir dir="${doc}"/>
+        <javadoc sourcepath="${src}" destdir="${doc}" author="true" version="true"/>
+    </target>
+
+    <!-- Nettoyer -->
+    <target name="clean">
+        <delete dir="${dist}"/>
+        <delete dir="${doc}"/>
+    </target>
+
+    <!-- Tout faire d'un coup -->
+    <target name="run" depends="run-int, run-str">
+        <echo message="Analyses terminées !"/>
+    </target>
+
+</project>

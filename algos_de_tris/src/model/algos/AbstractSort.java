@@ -5,7 +5,7 @@ import java.util.*;
 
 public abstract class AbstractSort<T extends Comparable<T>> implements SortStrategy<T> {
 
-    protected List<List<T>> states = new ArrayList<>();
+    //protected List<List<T>> states = new ArrayList<>(); //Enlevé pcq ca bouffe la RAM (le message de stockage plein qu'on avait)
     protected int nbComparisons = 0;
     protected int nbAccesses = 0;
     protected int nbAssignments = 0;
@@ -30,7 +30,8 @@ public abstract class AbstractSort<T extends Comparable<T>> implements SortStrat
         doSort(data); // méthode abstraite à implémenter par les enfants
         long end = System.nanoTime();
 
-        notifyEnd(data, end - start);
+        long timeMs = (end - start) / 1_000_000;  // en millisecondes
+        notifyEnd(data, timeMs);
     }
     
 
@@ -58,7 +59,7 @@ public abstract class AbstractSort<T extends Comparable<T>> implements SortStrat
         nbComparisons++;
 
         int result = data.comparerElements(i, j);//state
-        saveState(data);//state
+        //saveState(data);//state
         
         notifyComparison(i, j);
         notifyAccess(i);
@@ -105,11 +106,11 @@ public abstract class AbstractSort<T extends Comparable<T>> implements SortStrat
         write(data, j, tmp);
         notifyExchange(i, j);
         //Sauvegarder l'état pour JSON
-        for (SortObserver<T> o : observers) {
+        /**for (SortObserver<T> o : observers) {
             if (o instanceof JsonStateObserver) {
                 ((JsonStateObserver<T>) o).saveState(data);
             }
-        }
+        }**/
     }
 
     //Methodes internes à la classe
@@ -118,7 +119,7 @@ public abstract class AbstractSort<T extends Comparable<T>> implements SortStrat
         nbComparisons = 0;
         nbAccesses = 0;
         nbAssignments = 0;
-        states = new ArrayList<>();
+        //states = new ArrayList<>();
     }
 
     private void notifyBeginning(generateur.Vector<T> data) {
@@ -163,13 +164,13 @@ public abstract class AbstractSort<T extends Comparable<T>> implements SortStrat
     for (int i = 0; i < data.size(); i++) {
         snapshot.add(data.getElement(i));
     }
-    states.add(snapshot);
+    //states.add(snapshot);
 }
     @Override
     public String getName() {
         return this.getClass().getSimpleName();
     }
-    public List<List<T>> getStates() {
-        return states;
-    }
+    // public List<List<T>> getStates() {
+    //     return states;
+    // }
 }
