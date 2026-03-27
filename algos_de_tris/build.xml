@@ -1,0 +1,66 @@
+<project name="AlgosTris" default="gui" basedir=".">
+
+    <property name="src"   value="src"/>
+    <property name="build" value="build"/>
+    <property name="dist"  value="dist"/>
+    <property name="doc"   value="doc"/>
+
+    <!-- ===== COMPILATION ===== -->
+    <target name="compile">
+        <mkdir dir="${build}"/>
+        <javac destdir="${build}" includeantruntime="false">
+            <src path="${src}/model"/>
+            <src path="${src}/vue"/>
+            <!--<src path="${src}/controler"/> -->
+        </javac>
+    </target>
+
+    <!-- ===== LANCER LA GUI ===== -->
+    <target name="gui" depends="compile">
+        <java classname="vue.MainGUI" classpath="${build}" fork="true"/>
+    </target>
+
+    <!-- ===== LANCER LES DEMOS EN CONSOLE ===== -->
+    <target name="run-int" depends="compile">
+        <java classname="testsDemos.DemoInteger" classpath="${build}" fork="true"/>
+    </target>
+
+    <target name="run-str" depends="compile">
+        <java classname="testsDemos.DemoString" classpath="${build}" fork="true"/>
+    </target>
+
+	<!-- ===== LANCER LE SCRIPT PYTHON ===== -->
+	<target name="python">
+		<exec executable="python3">
+			<arg value="${src}/model/visualisation/visualisation_tri.py"/>
+		</exec>
+	</target>
+
+	<!-- ===== TOUT EN UN ===== -->
+	<target name="all" depends="run-int, python"/>
+
+    <!-- ===== CREER LE JAR ===== -->
+    <target name="jar" depends="compile">
+        <mkdir dir="${dist}"/>
+        <jar destfile="${dist}/algos_tris.jar" basedir="${build}">
+            <manifest>
+                <attribute name="Main-Class" value="vue.MainGUI"/>
+            </manifest>
+        </jar>
+    </target>
+
+    <!-- ===== JAVADOC ===== -->
+    <target name="doc">
+        <mkdir dir="${doc}"/>
+        <javadoc destdir="${doc}" >
+            <fileset dir="${src}/model" includes="**/*.java"/>
+        </javadoc>
+    </target>
+
+    <!-- ===== NETTOYER ===== -->
+    <target name="clean">
+        <delete dir="${build}"/>
+        <delete dir="${dist}"/>
+    </target>
+
+</project>
