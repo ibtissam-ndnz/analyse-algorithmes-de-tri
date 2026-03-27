@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Se place toujours dans algos_de_tris/, peu importe d'où on lance
+# Se placer dans algos_de_tris/
 cd "$(dirname "$0")"
 
 echo "=== Compilation ==="
@@ -17,6 +17,10 @@ ant run-str
 echo ""
 echo "=== Génération des graphiques ==="
 python3 src/model/visualisation/visualisation_tri.py
+
+echo ""
+echo "=== Lancement de la GUI ==="
+ant gui
 
 echo ""
 echo "=== Tout est terminé ! ==="

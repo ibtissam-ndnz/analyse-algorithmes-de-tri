@@ -7,13 +7,13 @@
 
     <!-- ===== COMPILATION ===== -->
     <target name="compile">
-        <mkdir dir="${build}"/>
-        <javac destdir="${build}" includeantruntime="false">
-            <src path="${src}/model"/>
-            <src path="${src}/vue"/>
-            <!--<src path="${src}/controler"/> -->
-        </javac>
-    </target>
+		<mkdir dir="${build}"/>
+		<javac destdir="${build}" includeantruntime="false">
+			<src path="${src}/model"/>
+			<src path="${src}/vue"/>
+			<src path="${src}/controler"/> 
+		</javac>
+	</target>
 
     <!-- ===== LANCER LA GUI ===== -->
     <target name="gui" depends="compile">

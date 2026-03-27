@@ -23,6 +23,9 @@ COLORS = {
     "BubbleSort":    "#457b9d",
     "InsertionSort": "#2a9d8f",
     "SelectionSort": "#f4a261",
+    "HeapSort":      "#6a4c93",
+    "MergeSort":     "#1982c4",
+    "ShellSort":     "#8ac926",
 }
 
 PARAM_LABELS = {

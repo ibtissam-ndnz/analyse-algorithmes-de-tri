@@ -41,6 +41,8 @@ public class Generator <T extends Comparable<T>> {
         deb = deb < 0 ? 0 : deb;
         fin = fin > n ? n : fin;
 
+        if (fin - deb <= 0) return;
+
         for (int i = 0; i < nbEchanges; i++) {
             int i1 = random.nextInt(fin - deb) + deb;
             int i2 = random.nextInt(fin - deb) + deb;
